@@ -12,6 +12,7 @@ const links = [
   { id: 'skills', label: '/skills' },
   { id: 'projects', label: '/projects' },
   { id: 'services', label: '/services' },
+  { id: 'team', label: '/team' },
   { id: 'contact', label: '/contacts' },
 ];
 

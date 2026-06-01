@@ -6,6 +6,7 @@ import { Experience } from '../components/sections/Experience';
 import { Projects } from '../components/sections/Projects';
 import { Achievements } from '../components/sections/Achievements';
 import { Services } from '../components/sections/Services';
+import { Team } from '../components/sections/Team';
 import { Contact } from '../components/sections/Contact';
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
       <Projects />
       <Achievements />
       <Services />
+      <Team />
       <Contact />
     </>
   );
