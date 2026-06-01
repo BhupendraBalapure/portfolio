@@ -11,7 +11,7 @@ export const Services = () => {
         <SectionTitle
           path="/services"
           title="exec ./services.sh"
-          description="From a single landing page to a multi-role admin platform â€” idea to production."
+          description="From a single landing page to a multi-role admin platform — idea to production."
         />
 
         <motion.div

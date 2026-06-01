@@ -38,7 +38,7 @@ export default function ProjectDetail() {
         <title>./{project.slug} ~ {project.name}</title>
         <meta
           name="description"
-          content={`${project.name} â€” ${project.type}. ${project.description}`}
+          content={`${project.name} — ${project.type}. ${project.description}`}
         />
       </Helmet>
 

@@ -61,7 +61,7 @@ export const Achievements = () => {
             </h2>
             <p className="mt-2 max-w-xl font-mono text-xs text-term-muted">
               <span className="text-term-dim">// </span>
-              Business, healthcare, real estate, e-commerce, hospitality, agriculture â€”
+              Business, healthcare, real estate, e-commerce, hospitality, agriculture —
               across industries and across the stack.
             </p>
           </div>

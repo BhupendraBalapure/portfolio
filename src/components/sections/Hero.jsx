@@ -4,7 +4,6 @@ import {
   FiDownload,
   FiMail,
   FiGithub,
-  FiLinkedin,
   FiTerminal,
 } from 'react-icons/fi';
 import { Button } from '../ui/Button';
@@ -16,8 +15,7 @@ const scrollTo = (id) => {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
-const iconFor = (name) =>
-  name === 'GitHub' ? FiGithub : name === 'LinkedIn' ? FiLinkedin : FiMail;
+const iconFor = (name) => (name === 'GitHub' ? FiGithub : FiMail);
 
 export const Hero = () => {
   return (
@@ -141,7 +139,7 @@ export const Hero = () => {
               <div className="relative aspect-[4/5] overflow-hidden bg-term-bg">
                 <img
                   src="/profile.jpg"
-                  alt={`${contact.name} â€” ${contact.role}`}
+                  alt={`${contact.name} — ${contact.role}`}
                   loading="eager"
                   decoding="async"
                   className="h-full w-full object-cover"

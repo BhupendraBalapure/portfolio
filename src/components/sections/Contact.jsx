@@ -157,7 +157,7 @@ export const Contact = () => {
         <SectionTitle
           path="/contacts"
           title="open ./contact.sh"
-          description="Have a project, or just want to chat about Laravel, React, or the web? Drop a message â€” I usually reply within a day."
+          description="Have a project, or just want to chat about Laravel, React, or the web? Drop a message — I usually reply within a day."
         />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-12">
@@ -179,7 +179,7 @@ export const Contact = () => {
               </h3>
               <p className="mt-2 font-mono text-xs leading-relaxed text-term-muted">
                 <span className="text-term-dim">// </span>
-                Limited slots each quarter to keep quality high. Reach out â€” let's see
+                Limited slots each quarter to keep quality high. Reach out — let's see
                 if we're a fit.
               </p>
               <Button
@@ -239,7 +239,7 @@ export const Contact = () => {
                     {submitting ? (
                       <>
                         <span className="h-3 w-3 animate-spin border border-accent/40 border-t-accent" />
-                        sendingâ€¦
+                        sending…
                       </>
                     ) : (
                       <>

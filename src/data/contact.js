@@ -1,16 +1,14 @@
-// TODO: replace placeholders with real contact details.
-// All contact info on the site is sourced from this single file.
+// Single source of truth for all contact info shown on the site.
 
-import { FiMail, FiPhone, FiMapPin, FiGithub, FiLinkedin } from 'react-icons/fi';
+import { FiMail, FiPhone, FiMapPin, FiGithub } from 'react-icons/fi';
 
 export const contact = {
   name: 'Bhupendra Balapure',
   role: 'Full Stack Laravel Developer | React Developer',
-  email: 'your.email@example.com',
-  phone: '+91-XXXXXXXXXX',
+  email: 'bhupendrabalapure@gmail.com',
+  phone: '+91 89993 55932',
   location: 'India',
-  github: 'https://github.com/your-handle',
-  linkedin: 'https://linkedin.com/in/your-handle',
+  github: 'https://github.com/BhupendraBalapure',
   resumeUrl: '/resume.pdf',
 };
 
@@ -37,13 +35,6 @@ export const contactItems = [
     external: true,
   },
   {
-    icon: FiLinkedin,
-    label: 'LinkedIn',
-    value: contact.linkedin.replace(/^https?:\/\//, ''),
-    href: contact.linkedin,
-    external: true,
-  },
-  {
     icon: FiMapPin,
     label: 'Location',
     value: contact.location,
@@ -52,6 +43,5 @@ export const contactItems = [
 
 export const socialLinks = [
   { name: 'GitHub', href: contact.github, icon: FiGithub },
-  { name: 'LinkedIn', href: contact.linkedin, icon: FiLinkedin },
   { name: 'Email', href: `mailto:${contact.email}`, icon: FiMail },
 ];
