@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16161A"/>
+      <stop offset="100%" stop-color="#0A0A0B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#7EE787" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#7EE787" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B1B20"/>
+      <stop offset="100%" stop-color="#08080A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <rect width="400" height="500" fill="url(#glow)"/>
+
+  <!-- subtle dotted grid -->
+  <g fill="#2A2A30" opacity="0.6">
+    <circle cx="40" cy="40" r="1"/><circle cx="80" cy="40" r="1"/><circle cx="120" cy="40" r="1"/>
+    <circle cx="160" cy="40" r="1"/><circle cx="240" cy="40" r="1"/><circle cx="280" cy="40" r="1"/>
+    <circle cx="320" cy="40" r="1"/><circle cx="360" cy="40" r="1"/>
+    <circle cx="40" cy="80" r="1"/><circle cx="80" cy="80" r="1"/><circle cx="320" cy="80" r="1"/>
+    <circle cx="360" cy="80" r="1"/>
+    <circle cx="40" cy="440" r="1"/><circle cx="80" cy="440" r="1"/><circle cx="120" cy="440" r="1"/>
+    <circle cx="280" cy="440" r="1"/><circle cx="320" cy="440" r="1"/><circle cx="360" cy="440" r="1"/>
+    <circle cx="40" cy="480" r="1"/><circle cx="360" cy="480" r="1"/>
+  </g>
+
+  <!-- shoulders -->
+  <path d="M30 500 L30 430 Q70 360 130 350 L270 350 Q330 360 370 430 L370 500 Z" fill="url(#hood)"/>
+
+  <!-- hood -->
+  <path d="M120 360 Q90 270 130 200 Q165 130 200 120 Q235 130 270 200 Q310 270 280 360 Q260 320 240 305 Q220 295 200 295 Q180 295 160 305 Q140 320 120 360 Z" fill="url(#hood)" stroke="#2A2A30" stroke-width="1.5"/>
+
+  <!-- face shadow -->
+  <ellipse cx="200" cy="265" rx="55" ry="65" fill="#050507"/>
+
+  <!-- eyes (subtle glow) -->
+  <ellipse cx="183" cy="255" rx="6" ry="3" fill="#7EE787" opacity="0.85"/>
+  <ellipse cx="217" cy="255" rx="6" ry="3" fill="#7EE787" opacity="0.85"/>
+  <ellipse cx="183" cy="255" rx="10" ry="5" fill="#7EE787" opacity="0.18"/>
+  <ellipse cx="217" cy="255" rx="10" ry="5" fill="#7EE787" opacity="0.18"/>
+
+  <!-- ASCII corners -->
+  <g stroke="#7EE787" stroke-width="1.5" fill="none" opacity="0.55">
+    <path d="M16 16 L16 36 M16 16 L36 16"/>
+    <path d="M384 16 L384 36 M384 16 L364 16"/>
+    <path d="M16 484 L16 464 M16 484 L36 484"/>
+    <path d="M384 484 L384 464 M384 484 L364 484"/>
+  </g>
+
+  <!-- bottom label -->
+  <text x="50%" y="96%" text-anchor="middle" font-family="'JetBrains Mono', monospace"
+        font-size="11" fill="#5A5A66" letter-spacing="3">&lt;DEVELOPER /&gt;</text>
+</svg>

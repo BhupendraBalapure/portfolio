@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: theme('colors.term.bg');
+  }
+
+  body {
+    font-family: theme('fontFamily.mono');
+    background-color: theme('colors.term.bg');
+    color: theme('colors.term.text');
+    font-feature-settings: 'liga' off, 'calt' on;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Light-mode override (still terminal feel, inverted) */
+  html:not(.dark) body {
+    background-color: theme('colors.ink.50');
+    color: theme('colors.ink.800');
+  }
+
+  ::selection {
+    background: theme('colors.accent.DEFAULT');
+    color: theme('colors.term.bg');
+  }
+
+  /* Terminal scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: theme('colors.term.bg');
+  }
+  ::-webkit-scrollbar-thumb {
+    background: theme('colors.term.line');
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: theme('colors.term.dim');
+  }
+  html:not(.dark) ::-webkit-scrollbar-track { background: theme('colors.ink.100'); }
+  html:not(.dark) ::-webkit-scrollbar-thumb { background: theme('colors.ink.300'); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Terminal box — the core building block: thin border with corner tags */
+  .term-box {
+    @apply relative border border-term-line bg-term-panel/70 backdrop-blur-sm;
+  }
+  html:not(.dark) .term-box {
+    @apply border-ink-300 bg-white/80;
+  }
+
+  .term-box-dashed {
+    @apply relative border border-dashed border-term-line bg-transparent;
+  }
+  html:not(.dark) .term-box-dashed {
+    @apply border-ink-300;
+  }
+
+  /* Header bar that sits on top of a terminal box, with a path label */
+  .term-header {
+    @apply flex items-center gap-2 border-b border-term-line bg-term-panel-2/70 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-term-muted;
+  }
+  html:not(.dark) .term-header {
+    @apply border-ink-300 bg-ink-100 text-ink-500;
+  }
+
+  /* Dot pseudo-decoration like macOS terminal dots, but monochrome */
+  .term-dots::before {
+    content: '● ● ●';
+    @apply mr-3 text-term-line tracking-[0.3em] text-[10px];
+  }
+
+  /* Corner ASCII brackets */
+  .term-corners {
+    @apply relative;
+  }
+  .term-corners::before,
+  .term-corners::after {
+    content: '';
+    @apply absolute h-3 w-3 border-term-muted pointer-events-none;
+  }
+  .term-corners::before {
+    @apply -left-px -top-px border-l border-t;
+  }
+  .term-corners::after {
+    @apply -right-px -bottom-px border-r border-b;
+  }
+  html:not(.dark) .term-corners::before,
+  html:not(.dark) .term-corners::after {
+    @apply border-ink-400;
+  }
+
+  /* Blinking caret */
+  .caret::after {
+    content: '▍';
+    @apply ml-0.5 inline-block text-accent animate-caret;
+  }
+
+  /* Prompt prefix like "> " */
+  .prompt::before {
+    content: '> ';
+    @apply text-accent;
+  }
+
+  /* Path label */
+  .path {
+    @apply font-mono text-xs uppercase tracking-wider text-term-muted;
+  }
+  html:not(.dark) .path {
+    @apply text-ink-500;
+  }
+
+  .path-active {
+    @apply text-accent;
+  }
+
+  /* Buttons */
+  .btn-term {
+    @apply inline-flex items-center gap-2 border border-term-line bg-term-panel px-4 py-2 font-mono text-xs uppercase tracking-wider text-term-text transition-all duration-150 hover:border-accent hover:text-accent hover:bg-accent/5;
+  }
+  html:not(.dark) .btn-term {
+    @apply border-ink-300 bg-white text-ink-700 hover:border-accent hover:text-accent;
+  }
+
+  .btn-term-primary {
+    @apply inline-flex items-center gap-2 border border-accent bg-accent/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent transition-all duration-150 hover:bg-accent hover:text-term-bg;
+  }
+
+  /* Grid background utility */
+  .bg-grid {
+    background-image: theme('backgroundImage.grid-dot');
+    background-size: 20px 20px;
+  }
+  html:not(.dark) .bg-grid {
+    background-image: theme('backgroundImage.grid-dot-soft');
+  }
+
+  /* Subtle scanline overlay */
+  .bg-scan {
+    background-image: theme('backgroundImage.scanline');
+    background-size: 100% 4px;
+  }
+
+  /* Mask gradient for fading bottoms */
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+
+  /* Underline style for inline links inside paragraphs */
+  .link-term {
+    @apply text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent;
+  }
+
+  /* Skeleton */
+  .skeleton {
+    @apply bg-term-panel-2;
+    background-image: linear-gradient(110deg, transparent 33%, rgba(138,138,150,0.12) 50%, transparent 66%);
+    background-size: 200% 100%;
+    animation: scan 2s linear infinite;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-glow-accent { text-shadow: 0 0 12px rgba(126, 231, 135, 0.45); }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
